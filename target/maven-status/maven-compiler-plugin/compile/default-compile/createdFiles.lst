@@ -1,2 +1,8 @@
 Main.class
+config\DatabaseConnection.class
+service\AuthService.class
+model\Animal.class
+dao\TrainerDAO.class
+service\TrainerService.class
+dao\AnimalDAO.class
 model\Trainer.class
