@@ -1,0 +1,284 @@
+package view;
+
+import dao.AnimalDAO;
+import dao.BreedDAO;
+import dao.VariantDAO;
+
+import model.Animal;
+import model.Breed;
+import model.Variant;
+import model.Trainer;
+
+import service.ObservationService;
+
+import java.sql.SQLException;
+import java.util.List;
+import java.util.Scanner;
+import java.util.Objects;
+
+public class ObservationView {
+
+    private final AnimalDAO animalDAO = new AnimalDAO();
+    private final BreedDAO breedDAO = new BreedDAO();
+    private final VariantDAO variantDAO = new VariantDAO();
+
+    private final ObservationService observationService =
+            new ObservationService();
+
+    private Animal selectAnimal(Scanner scanner)
+            throws SQLException {
+
+        List<Animal> animals = animalDAO.findAll();
+
+        System.out.println("\n====== ESPÉCIES ======");
+
+        for (Animal animal : animals) {
+
+            System.out.println(
+                    "[" + animal.getId() + "] "
+                            + animal.getName()
+            );
+        }
+
+        System.out.println("[0] Cancelar");
+
+        System.out.print("Escolha o animal: ");
+
+        int animalId = readNumber(scanner);
+
+        if (animalId == 0) {
+            return null;
+        }
+
+        Animal animal = animalDAO.findById(animalId);
+
+        if (animal == null) {
+
+            throw new IllegalArgumentException(
+                    "Animal não encontrado."
+            );
+        }
+
+        return animal;
+    }
+
+    private Integer selectBreed(
+            Scanner scanner, int animalId)
+            throws SQLException {
+
+        List<Breed> breeds =
+                breedDAO.findByAnimalId(animalId);
+
+        if (breeds.isEmpty()) {
+            return null;
+        }
+
+        System.out.println("\n====== RAÇAS ======");
+
+        for (Breed breed : breeds) {
+
+            System.out.println(
+                    "[" + breed.getId() + "] "
+                            + breed.getName()
+            );
+        }
+
+        System.out.println("[0] Nenhuma raça");
+
+        System.out.print("Escolha a raça: ");
+
+        int breedId = readNumber(scanner);
+
+        if (breedId == 0) {
+            return null;
+        }
+
+        for (Breed breed : breeds) {
+
+            if (breed.getId() == breedId) {
+                return breedId;
+            }
+        }
+
+        throw new IllegalArgumentException(
+                "Raça inválida."
+        );
+    }
+
+    public void registerDiscovery(
+            Scanner scanner, Trainer trainer) {
+
+        try {
+
+            System.out.println(
+                    "\n====== NOVA DESCOBERTA ======"
+            );
+
+            Animal animal = selectAnimal(scanner);
+
+            if (animal == null) {
+
+                System.out.println("Descoberta cancelada.");
+                return;
+            }
+
+            Integer breedId = selectBreed(
+                    scanner,
+                    animal.getId()
+            );
+
+            Integer variantId = selectVariant(
+                    scanner,
+                    animal.getId(),
+                    breedId
+            );
+
+            System.out.print("URL da imagem: ");
+
+            String photoUrl = scanner.nextLine().strip();
+
+            System.out.println("\n====== CONFIRMAÇÃO ======");
+
+            System.out.println("Animal: " + animal.getName());
+
+            if (breedId != null) {
+
+                Breed breed = breedDAO.findById(breedId);
+
+                System.out.println("Raça: " + breed.getName());
+            }
+
+            if (variantId != null) {
+
+                Variant variant = variantDAO.findById(variantId);
+
+                System.out.println(
+                        "Variante: " + variant.getName()
+                );
+            }
+
+            System.out.print("Confirmar descoberta? (s/n): ");
+
+            String confirmation = scanner.nextLine().strip();
+
+            if (!confirmation.equalsIgnoreCase("s")) {
+
+                System.out.println("Descoberta cancelada.");
+                return;
+            }
+
+            int previousLevel = trainer.getLevel();
+
+            int reward = observationService.registerDiscovery(
+                    trainer,
+                    animal.getId(),
+                    breedId,
+                    variantId,
+                    photoUrl
+            );
+
+            System.out.println(
+                    "\nDescoberta registrada com sucesso!"
+            );
+
+            System.out.println("XP recebido: +" + reward);
+            System.out.println("XP total: " + trainer.getXp());
+            System.out.println("Nível atual: " + trainer.getLevel());
+
+            if (trainer.getLevel() > previousLevel) {
+
+                System.out.println(
+                        "\nPARABÉNS! Você subiu de nível!"
+                );
+            }
+
+            if (reward == 0) {
+
+                System.out.println(
+                        "Você já descobriu todos esses elementos."
+                );
+            }
+
+        } catch (IllegalArgumentException e) {
+
+            System.out.println(e.getMessage());
+
+        } catch (SQLException e) {
+
+            System.out.println(
+                    "Erro ao registrar descoberta."
+            );
+
+            System.out.println(e.getMessage());
+        }
+    }
+
+    private int readNumber(Scanner scanner) {
+
+        try {
+            return Integer.parseInt(
+                    scanner.nextLine().strip()
+            );
+
+        } catch (NumberFormatException e) {
+
+            throw new IllegalArgumentException(
+                    "Digite um número válido."
+            );
+        }
+    }
+
+    private Integer selectVariant(
+            Scanner scanner,
+            int animalId,
+            Integer breedId) throws SQLException {
+
+        List<Variant> variants =
+                variantDAO.findByAnimalId(animalId);
+
+        List<Variant> availableVariants = variants.stream()
+                .filter(variant ->
+                        variant.getBreedId() == null
+                                || Objects.equals(
+                                variant.getBreedId(),
+                                breedId
+                        )
+                )
+                .toList();
+
+        if (availableVariants.isEmpty()) {
+            return null;
+        }
+
+        System.out.println("\n====== VARIANTES ======");
+
+        for (Variant variant : availableVariants) {
+
+            System.out.println(
+                    "[" + variant.getId() + "] "
+                            + variant.getName()
+            );
+        }
+
+        System.out.println("[0] Nenhuma variante");
+
+        System.out.print("Escolha a variante: ");
+
+        int variantId = readNumber(scanner);
+
+        if (variantId == 0) {
+            return null;
+        }
+
+        for (Variant variant : availableVariants) {
+
+            if (variant.getId() == variantId) {
+                return variantId;
+            }
+        }
+
+        throw new IllegalArgumentException(
+                "Variante inválida."
+        );
+    }
+}

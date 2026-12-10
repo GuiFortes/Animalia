@@ -3,13 +3,12 @@ import java.util.Scanner;
 import config.DatabaseConnection;
 import java.sql.Connection;
 import java.sql.SQLException;
-import dao.AnimalDAO;
-import model.Animal;
-import java.util.List;
-import service.AuthService;
 import java.sql.SQLIntegrityConstraintViolationException;
-import model.Trainer;
+import service.AuthService;
 import service.TrainerService;
+import view.AnimalView;
+import service.XpService;
+import view.ObservationView;
 
 public class Main {
 
@@ -29,7 +28,7 @@ public class Main {
 
                 case "2" -> register(scanner);
 
-                case "3" -> showAnimals();
+                case "3" -> new AnimalView().showMenu(scanner);
 
                 case "0" -> {
                     System.out.println("Até logo, treinador!");
@@ -144,29 +143,6 @@ public class Main {
         }
     }
 
-    public static void showAnimals() {
-
-        AnimalDAO animalDAO = new AnimalDAO();
-
-        try {
-            List<Animal> animals = animalDAO.findAll();
-
-            System.out.println("\n====== CATÁLOGO ======");
-            System.out.println("Total de animais: " + animals.size());
-
-            for (Animal animal : animals) {
-                System.out.println("------------------------");
-                System.out.println("ID: " + animal.getId());
-                System.out.println("Nome: " + animal.getName());
-                System.out.println("Nome científico: " + animal.getScientificName());
-                System.out.println("Raridade: " + animal.getRarity());
-            }
-
-        } catch (SQLException e) {
-            System.out.println("Erro ao buscar animais.");
-            System.out.println(e.getMessage());
-        }
-    }
 
     public static void showTrainerMenu(Scanner scanner, Trainer trainer) {
 
@@ -187,6 +163,7 @@ public class Main {
             System.out.println("[1] Meu perfil");
             System.out.println("[2] Catálogo de animais");
             System.out.println("[3] Editar perfil");
+            System.out.println("[4] Registrar descoberta");
             System.out.println("[0] Sair da conta");
 
             System.out.print("\nEscolha uma opção: ");
@@ -197,9 +174,12 @@ public class Main {
 
                 case "1" -> showProfile(trainer);
 
-                case "2" -> showAnimals();
+                case "2" -> new AnimalView().showMenu(scanner);
 
                 case "3" -> editProfile(scanner, trainer);
+
+                case "4" -> new ObservationView()
+                        .registerDiscovery(scanner, trainer);
 
                 case "0" -> {
                     System.out.println("Logout realizado com sucesso!");
@@ -231,6 +211,15 @@ public class Main {
         } else {
             System.out.println("Bio: " + bio);
         }
+
+        XpService xpService = new XpService();
+
+        System.out.println("Progresso do nível: "
+                + xpService.calculateLevelProgress(trainer.getXp())
+                + "/500 XP");
+
+        System.out.println("XP para o próximo nível: "
+                + xpService.calculateXpToNextLevel(trainer.getXp()));
     }
 
     public static void editProfile(Scanner scanner, Trainer trainer) {

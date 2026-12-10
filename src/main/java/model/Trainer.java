@@ -81,4 +81,9 @@ public class Trainer {
         this.bio = bio;
     }
 
+    public void updateProgress(int xp, int level) {
+        this.xp = xp;
+        this.level = level;
+    }
+
 }

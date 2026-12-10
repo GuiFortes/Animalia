@@ -86,4 +86,60 @@ public class TrainerDAO {
             return affectedRows > 0;
         }
     }
+
+    public int findXpForUpdate(
+            Connection connection, int trainerId)
+            throws SQLException {
+
+        String sql = """
+            SELECT xp
+            FROM trainers
+            WHERE id = ?
+            FOR UPDATE
+            """;
+
+        try (PreparedStatement statement =
+                     connection.prepareStatement(sql)) {
+
+            statement.setInt(1, trainerId);
+
+            try (ResultSet result = statement.executeQuery()) {
+
+                if (result.next()) {
+                    return result.getInt("xp");
+                }
+            }
+        }
+
+        throw new SQLException("Treinador não encontrado.");
+    }
+
+    public void updateProgress(
+            Connection connection,
+            int trainerId,
+            int xp,
+            int level) throws SQLException {
+
+        String sql = """
+            UPDATE trainers
+            SET xp = ?, level = ?
+            WHERE id = ?
+            """;
+
+        try (PreparedStatement statement =
+                     connection.prepareStatement(sql)) {
+
+            statement.setInt(1, xp);
+            statement.setInt(2, level);
+            statement.setInt(3, trainerId);
+
+            int affectedRows = statement.executeUpdate();
+
+            if (affectedRows == 0) {
+                throw new SQLException(
+                        "Não foi possível atualizar o treinador."
+                );
+            }
+        }
+    }
 }

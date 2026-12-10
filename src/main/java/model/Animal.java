@@ -1,5 +1,7 @@
 package model;
 
+import model.enums.Rarity;
+
 public class Animal {
 
     private int id;
@@ -9,13 +11,13 @@ public class Animal {
     private String description;
     private String habitat;
     private String diet;
-    private String rarity;
+    private Rarity rarity;
     private String imageUrl;
 
     public Animal(int id, int groupId, String name,
                   String scientificName, String description,
                   String habitat, String diet,
-                  String rarity, String imageUrl) {
+                  Rarity rarity, String imageUrl) {
 
         this.id = id;
         this.groupId = groupId;
@@ -56,7 +58,7 @@ public class Animal {
         return diet;
     }
 
-    public String getRarity() {
+    public Rarity getRarity() {
         return rarity;
     }
 
