@@ -36,7 +36,7 @@ public class AnimalDAO {
         return animals;
     }
 
-    private Animal mapAnimal(ResultSet result) throws SQLException {
+    public Animal mapAnimal(ResultSet result) throws SQLException {
 
         return new Animal(
                 result.getInt("id"),

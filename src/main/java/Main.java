@@ -9,6 +9,7 @@ import service.TrainerService;
 import view.AnimalView;
 import service.XpService;
 import view.ObservationView;
+import view.PokedexView;
 
 public class Main {
 
@@ -164,6 +165,7 @@ public class Main {
             System.out.println("[2] Catálogo de animais");
             System.out.println("[3] Editar perfil");
             System.out.println("[4] Registrar descoberta");
+            System.out.println("[5] Minha Pokédex");
             System.out.println("[0] Sair da conta");
 
             System.out.print("\nEscolha uma opção: ");
@@ -180,6 +182,9 @@ public class Main {
 
                 case "4" -> new ObservationView()
                         .registerDiscovery(scanner, trainer);
+
+                case "5" -> new PokedexView()
+                        .showMenu(scanner, trainer.getId());
 
                 case "0" -> {
                     System.out.println("Logout realizado com sucesso!");
