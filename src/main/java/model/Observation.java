@@ -100,4 +100,32 @@ public class Observation {
     public void setFavorite(boolean favorite) {
         this.favorite = favorite;
     }
+
+    public Observation(
+            int id,
+            int trainerId,
+            Integer animalId,
+            Integer breedId,
+            Integer variantId,
+            String photoUrl,
+            BigDecimal confidence,
+            Integer photoQuality,
+            ObservationStatus status,
+            int xpEarned,
+            boolean favorite,
+            LocalDateTime createdAt) {
+
+        this.id = id;
+        this.trainerId = trainerId;
+        this.animalId = animalId;
+        this.breedId = breedId;
+        this.variantId = variantId;
+        this.photoUrl = photoUrl;
+        this.confidence = confidence;
+        this.photoQuality = photoQuality;
+        this.status = status;
+        this.xpEarned = xpEarned;
+        this.favorite = favorite;
+        this.createdAt = createdAt;
+    }
 }

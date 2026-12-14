@@ -10,6 +10,7 @@ import view.AnimalView;
 import service.XpService;
 import view.ObservationView;
 import view.PokedexView;
+import view.HistoryView;
 
 public class Main {
 
@@ -166,6 +167,7 @@ public class Main {
             System.out.println("[3] Editar perfil");
             System.out.println("[4] Registrar descoberta");
             System.out.println("[5] Minha Pokédex");
+            System.out.println("[6] Meu histórico");
             System.out.println("[0] Sair da conta");
 
             System.out.print("\nEscolha uma opção: ");
@@ -184,6 +186,9 @@ public class Main {
                         .registerDiscovery(scanner, trainer);
 
                 case "5" -> new PokedexView()
+                        .showMenu(scanner, trainer.getId());
+
+                case "6" -> new HistoryView()
                         .showMenu(scanner, trainer.getId());
 
                 case "0" -> {
