@@ -16,6 +16,9 @@ import java.util.List;
 import java.util.Scanner;
 import java.util.Objects;
 
+import model.DiscoveryResult;
+import model.Achievement;
+
 public class ObservationView {
 
     private final AnimalDAO animalDAO = new AnimalDAO();
@@ -167,37 +170,16 @@ public class ObservationView {
                 return;
             }
 
-            int previousLevel = trainer.getLevel();
+            DiscoveryResult result =
+                    observationService.registerDiscovery(
+                            trainer,
+                            animal.getId(),
+                            breedId,
+                            variantId,
+                            photoUrl
+                    );
 
-            int reward = observationService.registerDiscovery(
-                    trainer,
-                    animal.getId(),
-                    breedId,
-                    variantId,
-                    photoUrl
-            );
-
-            System.out.println(
-                    "\nDescoberta registrada com sucesso!"
-            );
-
-            System.out.println("XP recebido: +" + reward);
-            System.out.println("XP total: " + trainer.getXp());
-            System.out.println("Nível atual: " + trainer.getLevel());
-
-            if (trainer.getLevel() > previousLevel) {
-
-                System.out.println(
-                        "\nPARABÉNS! Você subiu de nível!"
-                );
-            }
-
-            if (reward == 0) {
-
-                System.out.println(
-                        "Você já descobriu todos esses elementos."
-                );
-            }
+            showDiscoveryResult(result);
 
         } catch (IllegalArgumentException e) {
 
@@ -210,6 +192,77 @@ public class ObservationView {
             );
 
             System.out.println(e.getMessage());
+        }
+    }
+
+    private void showDiscoveryResult(DiscoveryResult result) {
+
+        System.out.println(
+                "\n====== DESCOBERTA REGISTRADA ======"
+        );
+
+        System.out.println(
+                "XP da descoberta: +" + result.getDiscoveryXp()
+        );
+
+        if (result.getDiscoveryXp() == 0) {
+
+            System.out.println(
+                    "Nenhuma nova espécie, raça ou variante."
+            );
+        }
+
+        if (result.hasNewAchievements()) {
+
+            System.out.println(
+                    "\n====== NOVAS CONQUISTAS ======"
+            );
+
+            for (Achievement achievement :
+                    result.getUnlockedAchievements()) {
+
+                System.out.printf(
+                        "%s | +%d XP%n",
+                        achievement.getName(),
+                        achievement.getXpReward()
+                );
+
+                System.out.println(
+                        achievement.getDescription()
+                );
+            }
+
+            System.out.println(
+                    "\nXP das conquistas: +"
+                            + result.getAchievementXp()
+            );
+        }
+
+        System.out.println("\n--------------------------------");
+
+        System.out.println(
+                "XP recebido: +" + result.getTotalXp()
+        );
+
+        System.out.println(
+                "XP total: " + result.getFinalXp()
+        );
+
+        System.out.println(
+                "Nível atual: " + result.getFinalLevel()
+        );
+
+        if (result.hasLeveledUp()) {
+
+            System.out.println(
+                    "\nPARABÉNS! VOCÊ SUBIU DE NÍVEL!"
+            );
+
+            System.out.printf(
+                    "Nível %d -> Nível %d%n",
+                    result.getPreviousLevel(),
+                    result.getFinalLevel()
+            );
         }
     }
 

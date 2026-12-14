@@ -19,6 +19,9 @@ import java.sql.Connection;
 import java.sql.SQLException;
 import java.util.Objects;
 
+import model.DiscoveryResult;
+import model.AchievementRewardResult;
+
 public class ObservationService {
 
     private final AnimalDAO animalDAO = new AnimalDAO();
@@ -26,7 +29,8 @@ public class ObservationService {
     private final VariantDAO variantDAO = new VariantDAO();
     private final ObservationDAO observationDAO = new ObservationDAO();
     private final TrainerDAO trainerDAO = new TrainerDAO();
-
+    private final AchievementService achievementService =
+            new AchievementService();
     private final XpService xpService = new XpService();
 
     private Animal validateAnimal(int animalId)
@@ -102,7 +106,7 @@ public class ObservationService {
         }
     }
 
-    public int registerDiscovery(
+    public DiscoveryResult registerDiscovery(
             Trainer trainer,
             int animalId,
             Integer breedId,
@@ -129,10 +133,13 @@ public class ObservationService {
 
             try {
 
-                int currentXp = trainerDAO.findXpForUpdate(
+                int previousXp = trainerDAO.findXpForUpdate(
                         connection,
                         trainer.getId()
                 );
+
+                int previousLevel =
+                        xpService.calculateLevel(previousXp);
 
                 boolean newAnimal =
                         !observationDAO.hasDiscoveredAnimal(
@@ -141,21 +148,23 @@ public class ObservationService {
                                 animalId
                         );
 
-                boolean newBreed = breedId != null
-                        && !observationDAO.hasDiscoveredBreed(
-                        connection,
-                        trainer.getId(),
-                        breedId
-                );
+                boolean newBreed =
+                        breedId != null
+                                && !observationDAO.hasDiscoveredBreed(
+                                connection,
+                                trainer.getId(),
+                                breedId
+                        );
 
-                boolean newVariant = variantId != null
-                        && !observationDAO.hasDiscoveredVariant(
-                        connection,
-                        trainer.getId(),
-                        variantId
-                );
+                boolean newVariant =
+                        variantId != null
+                                && !observationDAO.hasDiscoveredVariant(
+                                connection,
+                                trainer.getId(),
+                                variantId
+                        );
 
-                int reward = xpService.calculateReward(
+                int discoveryXp = xpService.calculateReward(
                         animal.getRarity(),
                         newAnimal,
                         newBreed,
@@ -170,30 +179,63 @@ public class ObservationService {
                         photoUrl
                 );
 
-                observation.setStatus(ObservationStatus.APPROVED);
-                observation.setXpEarned(reward);
+                observation.setStatus(
+                        ObservationStatus.APPROVED
+                );
 
-                observationDAO.insert(connection, observation);
+                observation.setXpEarned(discoveryXp);
 
-                int totalXp = currentXp + reward;
+                observationDAO.insert(
+                        connection,
+                        observation
+                );
 
-                int newLevel = xpService.calculateLevel(totalXp);
+                int currentXp = previousXp + discoveryXp;
 
-                if (reward > 0) {
+                int currentLevel =
+                        xpService.calculateLevel(currentXp);
+
+                if (discoveryXp > 0) {
 
                     trainerDAO.updateProgress(
                             connection,
                             trainer.getId(),
-                            totalXp,
-                            newLevel
+                            currentXp,
+                            currentLevel
                     );
                 }
 
+                // PROCESSAMENTO DAS CONQUISTAS
+
+                AchievementRewardResult achievementResult =
+                        achievementService.processAchievements(
+                                connection,
+                                trainer.getId()
+                        );
+
+                int finalXp =
+                        achievementResult.getFinalXp();
+
+                int finalLevel =
+                        achievementResult.getFinalLevel();
+
+                DiscoveryResult result = new DiscoveryResult(
+                        discoveryXp,
+                        previousXp,
+                        finalXp,
+                        previousLevel,
+                        finalLevel,
+                        achievementResult
+                );
+
                 connection.commit();
 
-                trainer.updateProgress(totalXp, newLevel);
+                trainer.updateProgress(
+                        finalXp,
+                        finalLevel
+                );
 
-                return reward;
+                return result;
 
             } catch (SQLException | RuntimeException e) {
 

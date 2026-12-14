@@ -11,6 +11,12 @@ import service.XpService;
 import view.ObservationView;
 import view.PokedexView;
 import view.HistoryView;
+import service.AchievementService;
+
+import model.Achievement;
+import model.AchievementRewardResult;
+
+import view.AchievementView;
 
 public class Main {
 
@@ -150,6 +156,54 @@ public class Main {
 
         boolean loggedIn = true;
 
+        try {
+
+            AchievementService achievementService =
+                    new AchievementService();
+
+            AchievementRewardResult result =
+                    achievementService.processAchievements(
+                            trainer
+                    );
+
+            if (result.hasNewAchievements()) {
+
+                System.out.println(
+                        "\n====== CONQUISTAS DESBLOQUEADAS ======"
+                );
+
+                for (Achievement achievement :
+                        result.getUnlockedAchievements()) {
+
+                    System.out.printf(
+                            "%s | +%d XP%n",
+                            achievement.getName(),
+                            achievement.getXpReward()
+                    );
+                }
+
+                System.out.println(
+                        "\nXP recebido: +" + result.getTotalXp()
+                );
+
+                if (result.hasLeveledUp()) {
+
+                    System.out.printf(
+                            "Você subiu do nível %d para o nível %d!%n",
+                            result.getPreviousLevel(),
+                            result.getFinalLevel()
+                    );
+                }
+            }
+
+        } catch (SQLException | RuntimeException e) {
+
+            System.out.println(
+                    "Erro ao processar conquistas: "
+                            + e.getMessage()
+            );
+        }
+
         while (loggedIn) {
 
             System.out.println("\n================================");
@@ -168,6 +222,7 @@ public class Main {
             System.out.println("[4] Registrar descoberta");
             System.out.println("[5] Minha Pokédex");
             System.out.println("[6] Meu histórico");
+            System.out.println("[7] Minhas conquistas");
             System.out.println("[0] Sair da conta");
 
             System.out.print("\nEscolha uma opção: ");
@@ -189,6 +244,9 @@ public class Main {
                         .showMenu(scanner, trainer.getId());
 
                 case "6" -> new HistoryView()
+                        .showMenu(scanner, trainer.getId());
+
+                case "7" -> new AchievementView()
                         .showMenu(scanner, trainer.getId());
 
                 case "0" -> {
