@@ -20,7 +20,12 @@ import java.awt.image.BufferedImage;
 
 @RestController
 @RequestMapping("/api")
-@CrossOrigin(origins={"http://localhost:8081","http://localhost:19006","http://localhost:3000"})
+@CrossOrigin(origins = {
+        "http://localhost:8081",
+        "http://localhost:19006",
+        "http://localhost:3000",
+        "https://animalia-mobile-steel.vercel.app"
+})
 public class AnimaliaController {
  private final AuthService auth=new AuthService();
  private final TrainerDAO trainers=new TrainerDAO();
