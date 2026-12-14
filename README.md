@@ -1,31 +1,24 @@
-🐾 Animalia
+# Animalia — portal de apresentação
 
-O Animalia é um projeto desenvolvido em Java que tem como ideia funcionar como uma Pokédex, mas de animais reais.
+Este pacote contém três páginas estáticas para o GitHub Pages:
 
-A proposta é reunir informações sobre diferentes espécies de animais em um só lugar, permitindo que os usuários conheçam melhor cada uma delas e encontrem suas principais características.
+- `index.html`: portal principal com links funcionais.
+- `documentacao.html`: documentação de apresentação do projeto.
+- `catalogo.html`: catálogo demonstrativo com 12 espécies, busca e filtro.
 
-🎯 Sobre o projeto
+## Publicar no GitHub Pages
 
-O projeto surgiu com a ideia de criar uma plataforma para pesquisar e conhecer animais de diferentes espécies.
+1. Copie os três arquivos para a raiz do repositório `GuiFortes/Animalia`.
+2. Faça commit na branch `main`.
+3. Em **Settings → Pages**, mantenha `Deploy from a branch`, branch `main` e pasta `/ (root)`.
+4. Aguarde a execução de Pages Build and Deployment.
 
-Além disso, o desenvolvimento serve para colocar em prática conhecimentos de programação Java, banco de dados e desenvolvimento de sistemas.
+Site: https://guifortes.github.io/Animalia/
 
+## Links configurados
 
+- GitHub: https://github.com/GuiFortes/Animalia
+- E-mail: guilhermefortes1108@gmail.com
+- WhatsApp: https://wa.me/5551996006888
 
-
-
-
-
-
-
-
-
-👨‍💻 Autor
-
-Guilherme Fortes Stefani
-
-GitHub: @GuiFortes
-
-Bruno Luiz Massotti Rösner
-GitHub: @rossner123
-
+Os botões de feedback abrem o aplicativo de e-mail ou WhatsApp do visitante. O catálogo é demonstrativo e não representa automaticamente a base de dados do aplicativo.

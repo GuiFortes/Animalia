@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#10291f"><title>Catálogo de espécies | Animalia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--forest:#10291f;--forest2:#1b4934;--leaf:#8ebc78;--mint:#dcebd5;--cream:#f6f5ee;--ink:#1b2c22;--muted:#68766b;--white:#fffefa}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:"DM Sans",Arial,sans-serif}
+a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+header{display:flex;align-items:center;justify-content:space-between;padding:24px 0}
+.brand{display:flex;align-items:center;gap:10px;font:800 13px Manrope,Arial,sans-serif;letter-spacing:.16em}
+.mark{width:36px;height:36px;border-radius:12px;background:var(--forest);color:var(--leaf);display:grid;place-items:center;font-size:20px}
+nav.toplinks{display:flex;gap:20px;color:var(--muted);font-size:13px}nav.toplinks a:hover{color:var(--forest)}
+.eyebrow{color:#55744e;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+h1,h2,h3{font-family:Manrope,Arial,sans-serif;color:var(--forest);letter-spacing:-.04em}
+h1{font-size:clamp(42px,6vw,72px);line-height:1.02;margin:16px 0}h2{font-size:30px;margin:0 0 12px}p{line-height:1.8;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:14px 18px;border-radius:13px;background:var(--forest);color:white;font-weight:700;font-size:13px;border:1px solid var(--forest);transition:.2s}
+.btn:hover{transform:translateY(-2px);background:var(--forest2)}.btn.light{background:var(--mint);color:var(--forest);border-color:var(--mint)}.btn.outline{background:transparent;color:var(--forest);border-color:#cbd8c5}
+.panel{background:white;border:1px solid #e6e9e1;border-radius:20px;padding:24px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+footer{margin-top:65px;padding:25px 0;border-top:1px solid #e4e8df;text-align:center;color:#879187;font-size:11px}
+.pill{display:inline-block;padding:7px 11px;border-radius:99px;background:#e9f1e5;color:#55744e;font-size:11px;font-weight:700}
+@media(max-width:760px){nav.toplinks{gap:12px;font-size:12px}.grid{grid-template-columns:1fr}header{align-items:flex-start;gap:14px;flex-direction:column}}
+
+.intro{padding:42px 0 25px}.toolbar{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0 25px}.toolbar input,.toolbar select{padding:13px 15px;border:1px solid #d9e1d5;border-radius:12px;background:white;font:inherit;color:var(--ink);min-width:190px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.animal{background:white;border:1px solid #e5e9e1;border-radius:18px;padding:20px}.animal .emoji{font-size:35px}.animal h3{margin:12px 0 5px;font-size:19px}.animal p{font-size:13px;line-height:1.65;margin:8px 0}.animal small{color:#78906f}.empty{display:none;padding:25px;text-align:center;color:var(--muted)}
+@media(max-width:850px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.cards{grid-template-columns:1fr}}
+</style></head><body><div class="wrap">
+<header><a class="brand" href="index.html"><span class="mark">✳</span> ANIMALIA</a><nav class="toplinks"><a href="index.html">Início</a><a href="catalogo.html">Catálogo</a><a href="documentacao.html">Documentação</a></nav></header>
+<section class="intro"><div class="eyebrow">Conheça a biodiversidade</div><h1 style="font-size:clamp(40px,5vw,58px)">Catálogo de espécies</h1><p>Uma pequena amostra demonstrativa de animais. Use a busca ou filtre por grupo para explorar os cards.</p><span class="pill">Catálogo demonstrativo · 12 espécies</span></section>
+<div class="toolbar"><input id="search" type="search" placeholder="Buscar animal..." aria-label="Buscar animal"><select id="group" aria-label="Filtrar por grupo"><option value="">Todos os grupos</option><option>Mamífero</option><option>Ave</option><option>Réptil</option><option>Peixe</option><option>Anfíbio</option></select></div>
+<section class="cards" id="cards">
+<article class="animal" data-name="leão panthera leo" data-group="Mamífero"><div class="emoji">🦁</div><small>MAMÍFERO</small><h3>Leão</h3><p>Felino social conhecido pela juba dos machos. Habita principalmente savanas e outras áreas da África.</p></article>
+<article class="animal" data-name="elefante africano loxodonta africana" data-group="Mamífero"><div class="emoji">🐘</div><small>MAMÍFERO</small><h3>Elefante-africano</h3><p>Maior animal terrestre atual, possui tromba versátil e vive em grupos familiares.</p></article>
+<article class="animal" data-name="onça pintada panthera onca" data-group="Mamífero"><div class="emoji">🐆</div><small>MAMÍFERO</small><h3>Onça-pintada</h3><p>Maior felino das Américas, reconhecido pela pelagem com rosetas. Ocorre em biomas brasileiros.</p></article>
+<article class="animal" data-name="lobo guará chrysocyon brachyurus" data-group="Mamífero"><div class="emoji">🐺</div><small>MAMÍFERO</small><h3>Lobo-guará</h3><p>Canídeo sul-americano de pernas longas, associado a ambientes abertos como o Cerrado.</p></article>
+<article class="animal" data-name="arara azul anodorhynchus hyacinthinus" data-group="Ave"><div class="emoji">🦜</div><small>AVE</small><h3>Arara-azul</h3><p>Ave de plumagem azul intensa, bico forte e alimentação baseada principalmente em sementes e frutos.</p></article>
+<article class="animal" data-name="tucano ramphastos toco" data-group="Ave"><div class="emoji">🐦</div><small>AVE</small><h3>Tucano-toco</h3><p>Conhecido pelo grande bico alaranjado, vive em diferentes ambientes da América do Sul.</p></article>
+<article class="animal" data-name="aguia careca haliaeetus leucocephalus" data-group="Ave"><div class="emoji">🦅</div><small>AVE</small><h3>Águia-de-cabeça-branca</h3><p>Rapina norte-americana que costuma viver próxima a rios, lagos e regiões costeiras.</p></article>
+<article class="animal" data-name="tartaruga marinha chelonia mydas" data-group="Réptil"><div class="emoji">🐢</div><small>RÉPTIL</small><h3>Tartaruga-verde</h3><p>Tartaruga marinha encontrada em mares tropicais e subtropicais; utiliza praias para desova.</p></article>
+<article class="animal" data-name="iguana iguana iguana" data-group="Réptil"><div class="emoji">🦎</div><small>RÉPTIL</small><h3>Iguana-verde</h3><p>Réptil arborícola de regiões tropicais, geralmente associado a áreas com vegetação e água.</p></article>
+<article class="animal" data-name="peixe palhaco amphiprion ocellaris" data-group="Peixe"><div class="emoji">🐠</div><small>PEIXE</small><h3>Peixe-palhaço</h3><p>Peixe recifal que mantém uma relação de associação com anêmonas-do-mar.</p></article>
+<article class="animal" data-name="tubarao baleia rhincodon typus" data-group="Peixe"><div class="emoji">🦈</div><small>PEIXE</small><h3>Tubarão-baleia</h3><p>Maior peixe conhecido, alimenta-se filtrando pequenos organismos presentes na água.</p></article>
+<article class="animal" data-name="sapo cururu rhinella marina" data-group="Anfíbio"><div class="emoji">🐸</div><small>ANFÍBIO</small><h3>Sapo-cururu</h3><p>Anfíbio de ampla distribuição nas Américas, com hábitos principalmente terrestres.</p></article>
+</section><div class="empty" id="empty">Nenhuma espécie encontrada com esses filtros.</div>
+<footer><a href="index.html"><b>← Voltar ao portal Animalia</b></a><br><br>Catálogo demonstrativo para apresentação do projeto.</footer></div>
+<script>
+const search=document.getElementById('search'),group=document.getElementById('group'),cards=[...document.querySelectorAll('.animal')],empty=document.getElementById('empty');
+function filter(){const q=search.value.trim().toLocaleLowerCase('pt-BR'),g=group.value;let visible=0;cards.forEach(card=>{const ok=card.dataset.name.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').includes(q.normalize('NFD').replace(/[\\u0300-\\u036f]/g,''))&&(!g||card.dataset.group===g);card.style.display=ok?'':'none';if(ok)visible++});empty.style.display=visible?'none':'block'}
+search.addEventListener('input',filter);group.addEventListener('change',filter);
+</script></body></html>
