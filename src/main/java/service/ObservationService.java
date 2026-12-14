@@ -114,6 +114,11 @@ public class ObservationService {
             Integer breedId,
             Integer variantId,
             String photoUrl) throws SQLException {
+        return registerDiscovery(trainer, animalId, breedId, variantId, photoUrl, null, null);
+    }
+
+    public DiscoveryResult registerDiscovery(Trainer trainer, int animalId, Integer breedId, Integer variantId, String photoUrl, Integer quality, java.math.BigDecimal confidence) throws SQLException {
+        if (quality != null) model.enums.PhotoQuality.fromStars(quality);
 
         Animal animal = validateAnimal(animalId);
 
@@ -188,6 +193,8 @@ public class ObservationService {
                 );
 
                 observation.setXpEarned(discoveryXp);
+                observation.setPhotoQuality(quality);
+                observation.setConfidence(confidence);
 
                 // Registrar observação e recuperar seu ID
 
