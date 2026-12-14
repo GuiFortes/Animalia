@@ -21,10 +21,14 @@ import java.util.List;
 import model.HistoryFilter;
 import model.PageResult;
 
+import java.sql.Statement;
+
+
 public class ObservationDAO {
 
-    public void insert(Connection connection, Observation observation)
-            throws SQLException {
+    public int insert(
+            Connection connection,
+            Observation observation) throws SQLException {
 
         String sql = """
             INSERT INTO observations (
@@ -43,26 +47,92 @@ public class ObservationDAO {
             """;
 
         try (PreparedStatement statement =
-                     connection.prepareStatement(sql)) {
+                     connection.prepareStatement(
+                             sql,
+                             Statement.RETURN_GENERATED_KEYS
+                     )) {
 
-            statement.setInt(1, observation.getTrainerId());
+            statement.setInt(
+                    1,
+                    observation.getTrainerId()
+            );
 
-            statement.setObject(2, observation.getAnimalId(), Types.INTEGER);
-            statement.setObject(3, observation.getBreedId(), Types.INTEGER);
-            statement.setObject(4, observation.getVariantId(), Types.INTEGER);
+            statement.setObject(
+                    2,
+                    observation.getAnimalId(),
+                    Types.INTEGER
+            );
 
-            statement.setString(5, observation.getPhotoUrl());
-            statement.setBigDecimal(6, observation.getConfidence());
+            statement.setObject(
+                    3,
+                    observation.getBreedId(),
+                    Types.INTEGER
+            );
 
-            statement.setObject(7, observation.getPhotoQuality(), Types.INTEGER);
+            statement.setObject(
+                    4,
+                    observation.getVariantId(),
+                    Types.INTEGER
+            );
 
-            statement.setString(8,
-                    observation.getStatus().name().toLowerCase(Locale.ROOT));
+            statement.setString(
+                    5,
+                    observation.getPhotoUrl()
+            );
 
-            statement.setInt(9, observation.getXpEarned());
-            statement.setBoolean(10, observation.isFavorite());
+            statement.setBigDecimal(
+                    6,
+                    observation.getConfidence()
+            );
 
-            statement.executeUpdate();
+            statement.setObject(
+                    7,
+                    observation.getPhotoQuality(),
+                    Types.INTEGER
+            );
+
+            statement.setString(
+                    8,
+                    observation.getStatus()
+                            .name()
+                            .toLowerCase(Locale.ROOT)
+            );
+
+            statement.setInt(
+                    9,
+                    observation.getXpEarned()
+            );
+
+            statement.setBoolean(
+                    10,
+                    observation.isFavorite()
+            );
+
+            int affectedRows = statement.executeUpdate();
+
+            if (affectedRows != 1) {
+
+                throw new SQLException(
+                        "Não foi possível inserir a observação."
+                );
+            }
+
+            try (ResultSet keys =
+                         statement.getGeneratedKeys()) {
+
+                if (keys.next()) {
+
+                    int generatedId = keys.getInt(1);
+
+                    observation.setId(generatedId);
+
+                    return generatedId;
+                }
+            }
+
+            throw new SQLException(
+                    "Não foi possível recuperar o ID da observação."
+            );
         }
     }
 

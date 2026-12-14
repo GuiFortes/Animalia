@@ -21,6 +21,7 @@ import java.util.Objects;
 
 import model.DiscoveryResult;
 import model.AchievementRewardResult;
+import model.CardDetails;
 
 public class ObservationService {
 
@@ -32,6 +33,7 @@ public class ObservationService {
     private final AchievementService achievementService =
             new AchievementService();
     private final XpService xpService = new XpService();
+    private final CardService cardService = new CardService();
 
     private Animal validateAnimal(int animalId)
             throws SQLException {
@@ -133,10 +135,11 @@ public class ObservationService {
 
             try {
 
-                int previousXp = trainerDAO.findXpForUpdate(
-                        connection,
-                        trainer.getId()
-                );
+                int previousXp =
+                        trainerDAO.findXpForUpdate(
+                                connection,
+                                trainer.getId()
+                        );
 
                 int previousLevel =
                         xpService.calculateLevel(previousXp);
@@ -164,12 +167,13 @@ public class ObservationService {
                                 variantId
                         );
 
-                int discoveryXp = xpService.calculateReward(
-                        animal.getRarity(),
-                        newAnimal,
-                        newBreed,
-                        newVariant
-                );
+                int discoveryXp =
+                        xpService.calculateReward(
+                                animal.getRarity(),
+                                newAnimal,
+                                newBreed,
+                                newVariant
+                        );
 
                 Observation observation = new Observation(
                         trainer.getId(),
@@ -185,10 +189,23 @@ public class ObservationService {
 
                 observation.setXpEarned(discoveryXp);
 
+                // Registrar observação e recuperar seu ID
+
                 observationDAO.insert(
                         connection,
                         observation
                 );
+
+                // Gerar carta colecionável
+
+                CardDetails generatedCard =
+                        cardService.generateCard(
+                                connection,
+                                observation,
+                                animal
+                        );
+
+                // Atualizar XP e nível
 
                 int currentXp = previousXp + discoveryXp;
 
@@ -205,7 +222,7 @@ public class ObservationService {
                     );
                 }
 
-                // PROCESSAMENTO DAS CONQUISTAS
+                // Processar conquistas
 
                 AchievementRewardResult achievementResult =
                         achievementService.processAchievements(
@@ -225,7 +242,8 @@ public class ObservationService {
                         finalXp,
                         previousLevel,
                         finalLevel,
-                        achievementResult
+                        achievementResult,
+                        generatedCard
                 );
 
                 connection.commit();

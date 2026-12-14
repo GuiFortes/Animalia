@@ -13,6 +13,7 @@ public class DiscoveryResult {
     private final int finalLevel;
 
     private final AchievementRewardResult achievementResult;
+    private final CardDetails generatedCard;
 
     public DiscoveryResult(
             int discoveryXp,
@@ -20,17 +21,16 @@ public class DiscoveryResult {
             int finalXp,
             int previousLevel,
             int finalLevel,
-            AchievementRewardResult achievementResult) {
+            AchievementRewardResult achievementResult,
+            CardDetails generatedCard) {
 
         this.discoveryXp = discoveryXp;
-
         this.previousXp = previousXp;
         this.finalXp = finalXp;
-
         this.previousLevel = previousLevel;
         this.finalLevel = finalLevel;
-
         this.achievementResult = achievementResult;
+        this.generatedCard = generatedCard;
     }
 
     public int getDiscoveryXp() {
@@ -79,5 +79,13 @@ public class DiscoveryResult {
     public int getLevelsGained() {
 
         return finalLevel - previousLevel;
+    }
+
+    public CardDetails getGeneratedCard() {
+        return generatedCard;
+    }
+
+    public boolean hasGeneratedCard() {
+        return generatedCard != null;
     }
 }

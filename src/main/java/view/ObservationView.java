@@ -18,6 +18,8 @@ import java.util.Objects;
 
 import model.DiscoveryResult;
 import model.Achievement;
+import model.CardDetails;
+import model.enums.PhotoQuality;
 
 public class ObservationView {
 
@@ -264,6 +266,13 @@ public class ObservationView {
                     result.getFinalLevel()
             );
         }
+
+        if (result.hasGeneratedCard()) {
+
+            showGeneratedCard(
+                    result.getGeneratedCard()
+            );
+        }
     }
 
     private int readNumber(Scanner scanner) {
@@ -332,6 +341,90 @@ public class ObservationView {
 
         throw new IllegalArgumentException(
                 "Variante inválida."
+        );
+    }
+
+    private void showGeneratedCard(CardDetails details) {
+
+        System.out.println(
+                "\n====== NOVA CARTA COLECIONÁVEL ======"
+        );
+
+        System.out.println(
+                "Número: "
+                        + details.getCard().getSerialNumber()
+        );
+
+        System.out.println(
+                "Animal: "
+                        + details.getAnimal().getName()
+        );
+
+        System.out.println(
+                "Nome científico: "
+                        + details.getAnimal().getScientificName()
+        );
+
+        System.out.println(
+                "Grupo: " + details.getGroupName()
+        );
+
+        System.out.println(
+                "Raridade da espécie: "
+                        + details.getAnimal()
+                        .getRarity()
+                        .getDisplayName()
+        );
+
+        System.out.println(
+                "Raridade da carta: "
+                        + details.getCard()
+                        .getRarity()
+                        .getDisplayName()
+        );
+
+        if (details.getBreedName() != null) {
+
+            System.out.println(
+                    "Raça: " + details.getBreedName()
+            );
+        }
+
+        if (details.getVariantName() != null) {
+
+            System.out.println(
+                    "Variante: " + details.getVariantName()
+            );
+        }
+
+        PhotoQuality quality = details.getPhotoQuality();
+
+        if (quality != null) {
+
+            String stars =
+                    "★".repeat(quality.getStars())
+                            + "☆".repeat(5 - quality.getStars());
+
+            System.out.println(
+                    "Qualidade: "
+                            + stars
+                            + " - "
+                            + quality.getDisplayName()
+            );
+
+        } else {
+
+            System.out.println(
+                    "Qualidade: Não avaliada"
+            );
+        }
+
+        System.out.println(
+                "Fotografia: " + details.getPhotoUrl()
+        );
+
+        System.out.println(
+                "Carta adicionada à sua coleção!"
         );
     }
 }

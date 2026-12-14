@@ -37,6 +37,10 @@ public class Observation {
         return id;
     }
 
+    public void setId(int id) {
+        this.id = id;
+    }
+
     public int getTrainerId() {
         return trainerId;
     }
